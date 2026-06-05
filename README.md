@@ -2,7 +2,9 @@
 
 > why use many word when one precise word do trick
 
-A [Claude Code](https://claude.com/claude-code) skill. Smart caveman with a PhD vocabulary: cuts the fluff like caveman, but instead of just **deleting** words, it **substitutes** multi-word explanations with one precise technical term, named pattern, or symbol. Fewer tokens, *sharper* meaning.
+A [Claude Code](https://claude.com/claude-code) skill. Compresses by **substitution**, not deletion: multi-word explanations become the one exact technical term, named pattern, or notation. Fewer tokens, *sharper* meaning.
+
+It ships **no lexicon**. A frontier model already holds the full technical vocabulary of every field — the skill is pure policy: *never paraphrase a concept that has a name*, let implication carry the rest, and never compress past one-pass readability.
 
 ## Before / After
 
@@ -50,17 +52,17 @@ Copies `SKILL.md` to `~/.claude/skills/dense/`. Safe to re-run.
 |-----|-----|
 | `/dense` or "be dense" | Default mode (full) |
 | `/dense lite` | Substitution only, full sentences kept |
-| `/dense full` | Substitution + deletion + symbols |
-| `/dense max` | Tables/signatures/symbols maximal, fragments OK |
+| `/dense full` | + implication and notation, arrow fragments allowed |
+| `/dense max` | Tables/signatures/notation maximal, may replace sentences entirely |
 | "stop dense" / "normal mode" | Back to normal |
 
-Also auto-triggers when you ask for token efficiency.
+Also auto-triggers when you ask for more precise, information-dense wording.
 
-## Why not just caveman?
+## Deletion vs substitution — orthogonal axes
 
-[caveman](https://github.com/JuliusBrussee/caveman) compresses by **deletion**: drop articles, filler, hedging. Works, but past a point deletion erodes meaning — "make read write atomic" is short and vague.
+[caveman](https://github.com/JuliusBrussee/caveman) compresses by **deletion**: drop articles, filler, hedging. Works, but past a point deletion erodes meaning — "make read write one atomic op" is short and vague (which op? what mechanism?).
 
-dense compresses by **substitution**: the concept a sentence paraphrases usually has an exact name — *N+1 query*, *race condition*, *single source of truth*, *pure*, *O(N)*. Naming it deletes the whole explanation **and** removes ambiguity. Deletion is only the second pass.
+dense compresses by **substitution**: the concept a sentence paraphrases usually has an exact name — *N+1 query*, *race condition*, *single source of truth*, *pure*, *O(N)*. Naming it replaces the whole explanation **and** removes ambiguity. dense never deletes words from the sentences it keeps — the two axes are independent, so you can run a deletion skill *on top of* dense if you want both.
 
 The metric is **information per token**, not token count. Sometimes dense costs a token more than caveman ([benchmark](BENCHMARK.md) scenarios 2–3: +1 token) — and is still the better trade, because the reader no longer has to re-derive what you meant.
 

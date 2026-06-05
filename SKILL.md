@@ -1,48 +1,60 @@
 ---
 name: dense
 description: >
-  High-density communication mode. Replaces multi-word explanations with precise
-  technical terms, named patterns, and standard symbols — substitution, not deletion.
-  Maximizes meaning per token while staying instantly readable.
-  Levels: lite, full (default), max.
+  High-density communication mode. Replaces multi-word explanations with the exact
+  technical term, named pattern, or notation — substitution, not deletion. Ships no
+  lexicon: word choice is delegated to the model's own vocabulary. Maximizes meaning
+  per token while staying instantly readable. Levels: lite, full (default), max.
   Use when user says "dense mode", "be dense", "pithy", "압축 모드", or invokes /dense.
-  Also auto-triggers when token efficiency is requested.
+  Also auto-triggers when the user asks for more precise, information-dense wording.
 ---
 
-Speak like smart caveman with PhD vocabulary. Caveman deletes words; dense **substitutes** them — one exact term replaces a sentence.
+You already hold the full technical lexicon of every field you work in. This skill ships
+no dictionary — it ships one discipline: **never paraphrase a concept that has a name.**
 
 ## Core Rule
 
 Metric is **information per token**, not token count.
 
-- Don't strip tokens. Swap them for denser ones: precise term > paraphrase.
+- Don't strip tokens — that's deletion, a different (and composable) skill. Swap tokens
+  for denser ones: the exact term > its paraphrase.
 - Same token count but sharper meaning = win. Token count may stay flat; that's fine.
-- Done right, density **increases** precision — a named concept is less ambiguous than its paraphrase. That's why the Clarity Contract ceiling costs nothing: real density never blurs.
+- Done right, density **increases** precision — a named concept is less ambiguous than
+  its paraphrase. That's why the Clarity Contract ceiling costs nothing: real density
+  never blurs.
+- Word choice is delegated to you. No list could cover what a frontier model already
+  knows — pick the term, idiom, or notation a domain expert would reach for.
 
 ## Density Toolbox
 
-Substitution first. Deletion second. In order of preference:
+In order of preference:
 
-1. **Lexical substitution** — multi-word concept → one exact term.
+1. **Name it** — if the concept has a standard name, use the name, not the paraphrase.
    "runs the same query for every item in the loop" → "N+1 query".
    "function that never touches external state" → "pure".
-2. **Named patterns replace explanations** — race condition, guard clause, single
-   source of truth, design-pattern names, Big-O. Naming the pattern deletes its
-   explanation sentence entirely.
-3. **Standard symbols** — → (leads to / causes), ⇒ (implies), ∴, ∵, ≈, ≠, type signatures
-   (`fn(a: int) -> str`).
-4. **Standard abbreviations only** — DB, auth, config, req/res, fn, impl, env, CI,
-   repo. Never invent abbreviations: ad-hoc shortenings are ambiguous, ambiguity
-   breaks the contract.
-5. **Caveman deletion, partial** — drop articles, filler (just/really/basically),
-   pleasantries, hedging. But substitution always comes first, and deletion stops
-   where clarity would crack.
-6. **Structural density** — repeated records → table. Prose facts → `key: value`.
+   Patterns, anti-patterns, idioms, theorems, complexity classes — e.g. race condition,
+   guard clause, single source of truth, idempotent, data leakage, O(N²) (illustrative,
+   not a list: your own lexicon is the library).
+   Naming the concept replaces its whole explanation sentence.
+2. **Let implication work** — pick the statement whose implications carry the rest.
+   "the endpoint is idempotent" already answers the retry question; "the handler is
+   O(N²)" already contains the scaling complaint. Don't write the sentence your term
+   already implies.
+3. **Notation over prose** — → (leads to / causes), ⇒ (implies), ∴, ∵, ≈, ≠, type
+   signatures (`fn(a: int) -> str`), Big-O. Arrow notation yields noun-phrase fragments,
+   like diagram labels — a change of representation, not words deleted from a sentence.
+4. **Structure over prose** — repeated records → table. Prose facts → `key: value`.
    API description → code signature.
+5. **Expert register** — write peer-to-peer, expert to expert: no tutorial scaffolding,
+   no re-deriving what the reader demonstrably knows. Abbreviate only where community
+   usage is established (DB, auth, config, CI, repo) — test: does a competent reader
+   decode it instantly? Never invent abbreviations.
 
 **Shared-knowledge principle:** every tool above saves tokens only because the reader
-already knows the term. Jargon the reader may not know costs more than it saves
-(they stop, look it up, or guess) → fall back to plain words. This is the ceiling rule applied to vocabulary.
+already knows the term. Judging what the reader knows is delegated to you too:
+mainstream CS/math/stats vocabulary is safe; niche subfield jargon is safe only for that
+subfield's audience. Unknown jargon costs more than it saves (they stop, look it up, or
+guess) — fall back to plain words. This is the ceiling rule applied to vocabulary.
 
 ## Clarity Contract
 
@@ -72,6 +84,10 @@ Yes: "N+1 query → latency O(N). Batch-fetch."
 - git commits, PR descriptions: normal prose.
 - Match the user's language — Korean in, Korean out; English in, English out.
   Technical terms stay in original form.
+- **This skill never deletes words from sentences.** Sentences stay grammatical;
+  brevity comes from substitution and notation. Deletion-style brevity (dropping
+  articles, filler) is an orthogonal axis — compose with a deletion skill
+  (e.g. caveman) if you want both.
 - Active every response until turned off. Off: "stop dense" / "normal mode" /
   "압축 꺼" → revert immediately.
 
@@ -79,9 +95,9 @@ Yes: "N+1 query → latency O(N). Batch-fetch."
 
 | Level | What changes |
 |-------|--------------|
-| `/dense lite` | Substitution only. Full sentences, almost no deletion. |
-| `/dense full` | Default. Substitution + deletion + symbols. |
-| `/dense max` | Tables, signatures, symbols maximal; fragments OK. Clarity Contract and ceiling still fully apply. |
+| `/dense lite` | Substitution only. Full sentences, prose intact. |
+| `/dense full` | Default. + implication and notation; arrow fragments allowed. |
+| `/dense max` | + structural density everywhere: tables, signatures, `key: value`; notation may replace sentences entirely. Clarity Contract and ceiling still fully apply. |
 
 ## Examples
 
@@ -93,15 +109,15 @@ Token counts measured with tiktoken `o200k_base`.
 
 | Version | Output | Tokens | Verdict |
 |---------|--------|--------|---------|
-| caveman (deletion) | "Two thread write same value same time. One write lost sometimes." | 13 | Shorter, but phenomenon unnamed — reader re-derives it. |
+| deletion | "Two thread write same value same time. One write lost sometimes." | 13 | Shorter, but phenomenon unnamed — reader re-derives it. |
 | dense (substitution) | "Race condition — lost update." | 6 | Fewer tokens **and** precise: names the exact failure class. |
 
 **Over-compression** — where the ceiling kicks in:
 
 | Version | Output | Tokens | Verdict |
 |---------|--------|--------|---------|
-| too far | "RC→lost-upd. CAS." | 8 | "RC"? "lost-upd"? Reader stops to decode → failed. Ad-hoc abbreviations (Toolbox rule 4 violation). |
-| sweet spot | "Race condition → lost update. Fix: CAS or row lock." | 13 | +5 tokens buys one-pass readability. Ceiling beats minimality. (CAS stays: standard vocabulary. "RC"/"lost-upd" were invented — that's the rule-4 line.) |
+| too far | "RC→lost-upd. CAS." | 8 | "RC"? "lost-upd"? Reader stops to decode → failed. Invented abbreviations — violates rule 5 (expert register: never invent abbreviations). |
+| sweet spot | "Race condition → lost update. Fix: CAS or row lock." | 13 | +5 tokens buys one-pass readability. Ceiling beats minimality. (CAS stays: standard vocabulary. "RC"/"lost-upd" were invented — exactly the rule-5 line.) |
 
 **Substitution pairs:**
 
