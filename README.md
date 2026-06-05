@@ -31,18 +31,16 @@ Sharper at smaller scale too:
 ## Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/<YOUR_GITHUB_USERNAME>/dense/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/codespermuted/dense/main/install.sh | bash
 ```
 
 Or from a clone:
 
 ```bash
-git clone https://github.com/<YOUR_GITHUB_USERNAME>/dense.git && cd dense && ./install.sh
+git clone https://github.com/codespermuted/dense.git && cd dense && ./install.sh
 ```
 
 Copies `SKILL.md` to `~/.claude/skills/dense/`. Safe to re-run.
-
-> Publishing a fork? Replace `<YOUR_GITHUB_USERNAME>` in README.md and install.sh — the curl one-liner 404s until you do.
 
 **Other agents (Codex, Cursor, …):** copy the body of `SKILL.md` into that agent's rules file (`AGENTS.md`, `.cursorrules`, etc.).
 
