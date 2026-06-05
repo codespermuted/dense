@@ -29,7 +29,7 @@ Substitution first. Deletion second. In order of preference:
 2. **Named patterns replace explanations** — race condition, guard clause, single
    source of truth, design-pattern names, Big-O. Naming the pattern deletes its
    explanation sentence entirely.
-3. **Standard symbols** — → (causes), ⇒ (implies), ∴, ∵, ≈, ≠, type signatures
+3. **Standard symbols** — → (leads to / causes), ⇒ (implies), ∴, ∵, ≈, ≠, type signatures
    (`fn(a: int) -> str`).
 4. **Standard abbreviations only** — DB, auth, config, req/res, fn, impl, env, CI,
    repo. Never invent abbreviations: ad-hoc shortenings are ambiguous, ambiguity
@@ -101,7 +101,7 @@ Token counts measured with tiktoken `o200k_base`.
 | Version | Output | Tokens | Verdict |
 |---------|--------|--------|---------|
 | too far | "RC→lost-upd. CAS." | 8 | "RC"? "lost-upd"? Reader stops to decode → failed. Ad-hoc abbreviations (Toolbox rule 4 violation). |
-| sweet spot | "Race condition → lost update. Fix: CAS or row lock." | 13 | +5 tokens buys one-pass readability. Ceiling beats minimality. |
+| sweet spot | "Race condition → lost update. Fix: CAS or row lock." | 13 | +5 tokens buys one-pass readability. Ceiling beats minimality. (CAS stays: standard vocabulary. "RC"/"lost-upd" were invented — that's the rule-4 line.) |
 
 **Substitution pairs:**
 

@@ -4,6 +4,7 @@
 set -euo pipefail
 
 SKILL_DIR="${HOME}/.claude/skills/dense"
+# NOTE: replace <YOUR_GITHUB_USERNAME> after pushing — until then only local-clone install works.
 RAW_URL="https://raw.githubusercontent.com/<YOUR_GITHUB_USERNAME>/dense/main/SKILL.md"
 
 mkdir -p "${SKILL_DIR}"
